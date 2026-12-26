@@ -1,0 +1,240 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style></head><body><title>Life Roadmap</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Personal lifelong roadmap app with goals in Amharic and English, daily timetable, study plan, business ideas and a photo showroom of achievements. Everything can be edited. Mobile friendly, with Ethiopian clock times.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* layout: one column app, sticky tab bar at bottom */
+:root{--bg:#f3f6f4;--card:#fff;--fg:#14231d;--muted:#5a6b63;--line:#d8e1dc;--green:#0f6b47;--orange:#d96a14;--on:#fff;--display:'Space Grotesk','Noto Sans Ethiopic',sans-serif;--body:'Noto Sans Ethiopic',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1512;--card:#15211c;--fg:#e8f0ec;--muted:#98aaa1;--line:#283a32;--green:#3cbf88;--orange:#f08a35;--on:#08120e;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d1512;--card:#15211c;--fg:#e8f0ec;--muted:#98aaa1;--line:#283a32;--green:#3cbf88;--orange:#f08a35;--on:#08120e;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--body)}
+.wrap{max-width:860px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 100px}
+header{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+header svg,header img{width:44px;height:44px;border-radius:12px;object-fit:cover;flex:none}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.3}
+h1{font-size:21px}h2{font-size:19px}h3{font-size:16px}
+.grow{flex:1;min-width:0;overflow-wrap:anywhere}
+.muted{color:var(--muted);font-size:13px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 12px;min-height:38px}
+button.main{background:var(--green);border-color:var(--green);color:var(--on);font-weight:600}
+button.danger{color:var(--orange)}
+button.ghost{border:0;background:none;padding:4px 8px;color:var(--muted)}
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.head{display:flex;gap:8px;align-items:center;margin:18px 0 10px;flex-wrap:wrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.row{display:flex;gap:10px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{border-radius:99px;padding:4px 12px;font-size:14px;min-height:34px}
+.chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--on)}
+.bar{height:6px;background:var(--line);border-radius:9px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--orange)}
+.time{width:96px;flex:none;font:700 14px var(--display);font-variant-numeric:tabular-nums}
+.time small{display:inline;margin-left:4px;font:400 12px var(--body);color:var(--muted)}
+.now{border:2px solid var(--orange)}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:1px 7px;white-space:nowrap}
+.tag.hot{border-color:var(--orange);color:var(--orange);font-weight:600}
+.tag.ok{border-color:var(--green);color:var(--green)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.win{padding:0;overflow:hidden;text-align:left;border-radius:14px}
+.win .pic{aspect-ratio:1;background:var(--line);display:grid;place-items:center;font-size:30px;color:var(--muted)}
+.win .pic img{width:100%;height:100%;object-fit:cover}
+.win div.t{padding:8px 10px;overflow-wrap:anywhere}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px max(4px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px))}
+nav a{flex:1;max-width:110px;text-align:center;text-decoration:none;color:var(--muted);font-size:11px;padding:4px 0;border-radius:10px}
+nav a b{display:block;font-size:18px;font-weight:400}
+nav a[aria-current=page]{color:var(--green);font-weight:700;background:var(--bg)}
+dialog{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:16px;width:min(440px,calc(100% - 24px));padding:16px;max-height:90%}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+label{display:block;font-size:13px;color:var(--muted);margin-top:10px}
+dialog input,dialog select,dialog textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px;color:var(--fg)}
+dialog .row{margin-top:14px;flex-wrap:wrap}
+dialog img{width:100%;border-radius:10px;margin-bottom:8px}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));margin:auto;max-width:380px;background:var(--fg);color:var(--bg);padding:10px 14px;border-radius:10px;text-align:center}
+</style>
+<div class="wrap">
+<header><span id="logo"></span><div class="grow"><h1 id="appName">Life Roadmap</h1><div class="muted" id="today"></div></div><button id="settings" aria-label="Settings">⚙️</button></header>
+<main id="view"><p class="muted">Opening your roadmap…</p></main>
+</div>
+<nav id="nav"></nav>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" hidden></div>
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+<script>
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const G=(icon,name,en,items)=>({id:uid(),icon,name,en,items:items.map(t=>({id:uid(),t,on:false}))});
+const goals=[
+ G('🙏','ጥሩ መንፈሳዊ ህይወት','Spiritual life',['ፆም','ስግደት','ምፅዋት / አስራት','ቁርባን']),
+ G('💪','ጥሩ ጤንነት','Health',['አመጋገብ','የአካል ብቃት','አስተሳሰብ']),
+ G('💼','ጥሩ ገቢ መፍጠር','Income',['Full Time','Part Time','Freelance','Own Business']),
+ G('💍','መልካም ትዳር','Marriage',['መከባበር','መዋደድ','ግዜ መስጠት','መተሳሰብ','መቻቻል']),
+ G('👨‍👩‍👧','መልካም የልጆች አስተዳደግ','Raising children',['አካላዊ','አመጋገብ','እውቀት','ሀይማኖት','ስነ ምግባር']),
+ G('📚','የተሻለ እውቀት','Knowledge',['መንፈሳዊ','Skills','ታሪክ','ሌሎች መፀሀፍት']),
+ G('🤝','ጥሩ ማህበራዊ ህይወት','Social life',['ደስታ','ሀዘን','መጠያየቅ','ግዜ ማሳለፍ'])];
+const R=(day,start,end,title,note)=>({id:uid(),day,start,end,title,note});
+const routine=[
+ R('wk','05:30','06:00','Pray & Church','Wedase Mariam, Yegele Tselot'),
+ R('wk','06:00','06:30','Workout','ክብደት መቀነስ: 92 kg → 75 kg. Fasting, exercise, water intake, portion control, check BP and weight'),
+ R('wk','08:30','14:00','Ethiotelecom full-time work',''),
+ R('wk','14:00','17:00','Full-stack website development',''),
+ R('wk','18:00','19:00','Walk','Outdoor walk workout'),
+ R('wk','19:00','21:00','Family time',''),
+ R('wk','21:30','05:30','Sleep','8 hours'),
+ R('we','08:00','14:00','Family time',''),
+ R('we','14:00','18:00','CCNA course at AAU','Networking'),
+ R('we','18:00','19:00','Walk with family','Outdoor walk workout'),
+ R('we','19:00','21:00','Family time',''),
+ R('we','21:30','05:30','Sleep','')];
+const P=(name,months,from,to,when)=>({id:uid(),name,months,from,to,when,done:false});
+const WK='Mon–Fri, 2:00–5:00 PM';
+const study=[
+ P('Static websites: HTML, CSS & Bootstrap',1,'2026-11-28','2026-12-31',WK),
+ P('Coding with JavaScript',1,'2027-01-02','2027-01-30',WK),
+ P('Node, Express, MySQL and React.js',1,'2027-02-01','2027-02-28',WK),
+ P('Project phase: full-stack applications',1,'2027-03-01','2027-03-30',WK),
+ P('Garage project: app for an auto repair shop',1,'2027-04-01','2027-04-30',WK),
+ P('ERP development',3,'2027-05-01','2027-07-31',WK),
+ P('CCNA',3,'2026-11-28','2027-01-31','Sat & Sun, 2:00–6:00 PM')];
+const business=['Tech Solution','Architectural Design','Construction & Finishing','Coffee House','Garment and Printing','Product Manufacturing','Device Sales'].map(name=>({id:uid(),name,status:'Idea',note:''}));
+const settings={name:'Life Roadmap',clock:'et',logo:''};
+
+const S={goals,routine,study,business,settings,wins:[]};
+const KEYS=['goals','routine','study','business','settings'];
+let db=null,assets=null,downloads=null,hosted=!!window.claude,ready=false,idb=null,filter='all',dayTab=null;
+function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(t.t);t.t=setTimeout(()=>t.hidden=true,3500)}
+
+/* storage: cloud inside Claude, this browser (IndexedDB) for the standalone file */
+const openIDB=()=>new Promise((res,rej)=>{const r=indexedDB.open('life-roadmap',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+const tx=(mode,fn)=>new Promise((res,rej)=>{const t=idb.transaction('kv',mode),r=fn(t.objectStore('kv'));t.oncomplete=()=>res(r.result);t.onerror=t.onabort=()=>rej(t.error)});
+let queue=Promise.resolve();
+function write(job){queue=queue.then(job).catch(()=>toast('Could not save. Your last change may be lost, so please try again.'));return queue}
+function canSave(){if(!ready||(!db&&!idb)){toast('Saving is not available in this view.');return false}return true}
+function save(k){render();if(!canSave())return;const v=JSON.parse(JSON.stringify(S[k]));
+ write(()=>db?db.doc('app/'+k).set({v}):tx('readwrite',s=>s.put(v,k)))}
+function saveWin(w,remove){S.wins=S.wins.filter(x=>x.id!==w.id);if(!remove)S.wins.push(w);render();if(!canSave())return;
+ write(()=>db?(remove?db.doc('wins/'+w.id).delete():db.doc('wins/'+w.id).set({...w})):tx('readwrite',s=>s.put(JSON.parse(JSON.stringify(S.wins)),'wins')))}
+async function load(){
+ if(hosted){db=await claude.use('db');assets=await claude.use('assets');downloads=await claude.use('downloads');
+  if(!db)return;
+  const [a,w]=await Promise.all([db.collection('app').get(),db.collection('wins').get()]);
+  a.docs.forEach(d=>{const x=d.data();if(KEYS.includes(d.id))S[d.id]=JSON.parse(JSON.stringify(x.v))});
+  S.wins=w.docs.map(d=>({...d.data()}));
+ }else{idb=await openIDB();for(const k of [...KEYS,'wins']){const v=await tx('readonly',s=>s.get(k));if(v)S[k]=v}}
+ ready=true}
+
+/* images */
+async function storeImage(file,max){
+ const url=URL.createObjectURL(file),img=new Image();img.src=url;
+ try{await img.decode()}catch(e){throw new Error('This photo format cannot be read. Use JPG or PNG.')}
+ const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');
+ c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+ if(hosted){if(!assets)throw new Error('Photo upload is not available in this view.');
+  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));return (await assets.upload(blob)).url}
+ return c.toDataURL('image/jpeg',.82)}
+const okImg=u=>/^(\/_blob\/|data:image\/|https:\/\/)/.test(u||'')?u:'';
+
+/* dialog form: fields are [key,label,type,options] */
+function form(title,fields,val,onSave,onDelete){
+ const d=$('#dlg');
+ d.innerHTML=`<h2>${esc(title)}</h2><form>${fields.map(([k,l,t,o])=>`<label for="f_${k}">${esc(l)}</label>`+(
+  t==='area'?`<textarea id="f_${k}" rows="3">${esc(val[k])}</textarea>`:
+  t==='select'?`<select id="f_${k}">${o.map(([v,n])=>`<option value="${esc(v)}" ${v===val[k]?'selected':''}>${esc(n)}</option>`).join('')}</select>`:
+  t==='image'?`<input id="f_${k}" type="file" accept="image/*">`:
+  `<input id="f_${k}" type="${t||'text'}" value="${esc(val[k])}">`)).join('')}
+ <div class="row"><button class="main" type="submit">Save</button><button type="button" id="cancel">Cancel</button>${onDelete?'<span class="grow"></span><button type="button" class="danger" id="del">Delete</button>':''}</div></form>`;
+ d.querySelector('#cancel').onclick=()=>d.close();
+ const del=d.querySelector('#del');if(del)del.onclick=()=>{if(del.dataset.sure){d.close();onDelete()}else{del.dataset.sure=1;del.textContent='Tap again to delete'}};
+ d.querySelector('form').onsubmit=async e=>{e.preventDefault();const b=e.submitter||d.querySelector('.main');b.disabled=true;
+  try{const out={...val};for(const [k,,t] of fields){const el=d.querySelector('#f_'+k);
+    if(t==='image'){if(el.files[0])out[k]=await storeImage(el.files[0],k==='logo'?256:1200)}else out[k]=el.value.trim()}
+   d.close();onSave(out)}catch(err){b.disabled=false;toast(err.message||'Upload failed.')}};
+ d.showModal()}
+
+/* time */
+const mins=t=>{const[h,m]=t.split(':');return +h*60+ +m};
+function clock(t){const[h,m]=t.split(':').map(Number);
+ if(S.settings.clock==='et'){const p=h>=6&&h<12?'ጠዋት':h>=12&&h<18?'ከሰዓት':h>=18?'ማታ':'ሌሊት';return `${(h+6)%12||12}:${String(m).padStart(2,'0')} <small>${p}</small>`}
+ return `${h%12||12}:${String(m).padStart(2,'0')} <small>${h<12?'AM':'PM'}</small>`}
+const dur=r=>{const d=(mins(r.end)-mins(r.start)+1440)%1440;return (d>=60?Math.floor(d/60)+'h ':'')+(d%60?d%60+'m':'')};
+const isoToday=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const todayKind=()=>[0,6].includes(new Date().getDay())?'we':'wk';
+const isNow=r=>{if(r.day!==todayKind())return false;const n=new Date(),m=n.getHours()*60+n.getMinutes(),a=mins(r.start),b=mins(r.end);return a<b?m>=a&&m<b:m>=a||m<b};
+const fmt=d=>d?new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'2-digit'}):'';
+function phase(p){const t=isoToday();return p.done?['Completed','ok']:t<p.from?['Upcoming','']:t<=p.to?['In progress','hot']:['Past end date','hot']}
+const pct=g=>g.items.length?Math.round(g.items.filter(i=>i.on).length/g.items.length*100):0;
+
+/* views */
+const head=(t,act,label)=>`<div class="head"><h2 class="grow">${t}</h2>${act?`<button class="main" data-a="${act}">${label}</button>`:''}</div>`;
+const edit=(a,id)=>`<button class="ghost" data-a="${a}" data-id="${esc(id)}" aria-label="Edit">✏️</button>`;
+const routineRow=(r,can)=>`<div class="card row ${isNow(r)?'now':''}"><div class="time">${clock(r.start)}<br>${clock(r.end)}</div><div class="grow"><h3>${esc(r.title)}</h3><div class="muted">${dur(r)}${isNow(r)?' · now':''}${r.note?' · '+esc(r.note):''}</div></div>${can?edit('routine',r.id):''}</div>`;
+const winCard=w=>`<button class="win" data-a="open" data-id="${esc(w.id)}"><div class="pic">${okImg(w.img)?`<img src="${esc(okImg(w.img))}" alt="${esc(w.title)}">`:'🏆'}</div><div class="t"><h3>${esc(w.title)}</h3><div class="muted">${fmt(w.date)}</div></div></button>`;
+const sortedWins=()=>[...S.wins].sort((a,b)=>String(b.date).localeCompare(a.date));
+const V={
+ home(){const now=S.routine.find(isNow),act=S.study.filter(p=>phase(p)[0]==='In progress'),w=sortedWins().slice(0,4);
+  return head('Right now')+(now?routineRow(now):'<div class="card muted">Free time. Nothing is scheduled.</div>')+
+  head('Learning this month')+(act.map(p=>`<div class="card"><h3>${esc(p.name)}</h3><div class="muted">${esc(p.when)} · until ${fmt(p.to)}</div></div>`).join('')||'<div class="card muted">No study phase is running today.</div>')+
+  head('የስኬት አይነቶች')+S.goals.map(g=>`<a href="#goals" class="card row" style="color:inherit;text-decoration:none"><span>${esc(g.icon)}</span><div class="grow">${esc(g.name)}<div class="bar"><i style="width:${pct(g)}%"></i></div></div><span class="muted">${pct(g)}%</span></a>`).join('')+
+  head('Latest achievements','win','+ Add')+(w.length?`<div class="gallery">${w.map(winCard).join('')}</div>`:'<div class="card muted">Your first achievement photo will appear here.</div>')},
+ goals(){return head('የስኬት አይነቶች','goal','+ Goal')+'<p class="muted">Tap an action when you are on track with it.</p>'+S.goals.map(g=>`<div class="card"><div class="row"><span style="font-size:22px">${esc(g.icon)}</span><div class="grow"><h3>${esc(g.name)}</h3><div class="muted">${esc(g.en)}</div></div>${edit('goal',g.id)}</div><div class="chips">${g.items.map(i=>`<button class="chip" data-a="toggle" data-id="${esc(g.id)}" data-item="${esc(i.id)}" aria-pressed="${!!i.on}">${esc(i.t)}</button>`).join('')}</div><div class="bar"><i style="width:${pct(g)}%"></i></div></div>`).join('')},
+ day(){const d=dayTab||todayKind();return head('Time table','routine','+ Activity')+`<div class="chips" style="margin:0 0 10px">${[['wk','Mon – Fri'],['we','Sat – Sun']].map(([k,n])=>`<button class="chip" data-a="day" data-id="${k}" aria-pressed="${d===k}">${n}</button>`).join('')}<button class="chip" data-a="clock">${S.settings.clock==='et'?'Ethiopian time':'AM / PM time'} ⇄</button></div>`+S.routine.filter(r=>r.day===d).sort((a,b)=>mins(a.start)-mins(b.start)).map(r=>routineRow(r,true)).join('')},
+ study(){const total=S.study.reduce((n,p)=>n+ +p.months,0),done=S.study.filter(p=>p.done).length;return head('Software & networking','phase','+ Phase')+`<p class="muted">${done} of ${S.study.length} phases completed · ${total} course months in total</p>`+S.study.map((p,i)=>{const[s,c]=phase(p);return `<div class="card"><div class="row"><div class="grow"><h3>Phase ${i+1}: ${esc(p.name)}</h3><div class="muted">${fmt(p.from)} – ${fmt(p.to)} · ${esc(p.months)} mo<br>${esc(p.when)}</div></div>${edit('phase',p.id)}</div><div class="row" style="margin-top:8px"><span class="tag ${c}">${s}</span><span class="grow"></span><button class="chip" data-a="done" data-id="${esc(p.id)}" aria-pressed="${!!p.done}">${p.done?'✓ Done':'Mark done'}</button></div></div>`}).join('')},
+ business(){return head('Types of business','biz','+ Business')+S.business.map(b=>`<div class="card row"><div class="grow"><h3>${esc(b.name)}</h3><span class="tag ${b.status==='Running'?'ok':b.status==='Planning'?'hot':''}">${esc(b.status)}</span>${b.note?`<div class="muted">${esc(b.note)}</div>`:''}</div>${edit('biz',b.id)}</div>`).join('')},
+ showroom(){const list=sortedWins().filter(w=>filter==='all'||w.goal===filter);return head('Achievement showroom','win','+ Add')+`<div class="chips" style="margin:0 0 12px"><button class="chip" data-a="filter" data-id="all" aria-pressed="${filter==='all'}">All (${S.wins.length})</button>${S.goals.map(g=>`<button class="chip" data-a="filter" data-id="${esc(g.id)}" aria-pressed="${filter===g.id}" aria-label="${esc(g.en||g.name)}">${esc(g.icon)}</button>`).join('')}</div>`+(list.length?`<div class="gallery">${list.map(winCard).join('')}</div>`:'<div class="card" style="text-align:center;padding:34px 16px"><div style="font-size:42px">🏆</div><h3>Nothing here yet</h3><p class="muted">Add a photo of a certificate, a finished project, a family moment or anything you are proud of.</p><button class="main" data-a="win">+ Add achievement</button></div>')}
+};
+const TABS=[['home','🏠','Home'],['goals','🎯','Goals'],['day','⏰','Time'],['study','💻','Study'],['business','🏢','Business'],['showroom','🏆','Showroom']];
+const LOGO='<svg viewBox="0 0 48 48" role="img" aria-label="Logo"><rect width="48" height="48" rx="12" fill="#0f6b47"/><path d="M10 39C30 39 12 27 26 24S30 17 34 13" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="m35 4 2.3 5 5.5.6-4.1 3.7 1.1 5.4-4.8-2.8-4.8 2.8 1.1-5.4-4.1-3.7 5.5-.6z" fill="#f59e2c"/><circle cx="10" cy="39" r="3.5" fill="#f59e2c"/></svg>';
+const tab=()=>V[location.hash.slice(1)]?location.hash.slice(1):'home';
+function render(){const t=tab();
+ $('#appName').textContent=S.settings.name;
+ $('#logo').innerHTML=okImg(S.settings.logo)?`<img src="${esc(S.settings.logo)}" alt="Logo">`:LOGO;
+ $('#today').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ $('#view').innerHTML=V[t]();
+ $('#nav').innerHTML=TABS.map(([k,i,n])=>`<a href="#${k}" ${k===t?'aria-current="page"':''}><b>${i}</b>${n}</a>`).join('')}
+
+/* actions */
+function editList(key,id,title,fields,blank){const old=S[key].find(x=>x.id===id);
+ form((old?'Edit ':'New ')+title,fields,old||{id:uid(),...blank},v=>{const i=S[key].findIndex(x=>x.id===v.id);i<0?S[key].push(v):S[key][i]=v;save(key)},old&&(()=>{S[key]=S[key].filter(x=>x.id!==id);save(key)}))}
+const A={
+ toggle(id,el){const i=S.goals.find(g=>g.id===id).items.find(i=>i.id===el.dataset.item);i.on=!i.on;save('goals')},
+ goal(id){const old=S.goals.find(g=>g.id===id),base=old||{id:uid(),icon:'⭐',name:'',en:'',items:[]};
+  form(old?'Edit goal':'New goal',[['icon','Icon (emoji)'],['name','Goal name'],['en','Short subtitle'],['list','Actions, one per line','area']],{...base,list:base.items.map(i=>i.t).join('\n')},v=>{
+   const g={id:v.id,icon:v.icon,name:v.name||'Goal',en:v.en,items:v.list.split('\n').map(s=>s.trim()).filter(Boolean).map(t=>base.items.find(i=>i.t===t)||{id:uid(),t,on:false})};
+   const i=S.goals.findIndex(x=>x.id===g.id);i<0?S.goals.push(g):S.goals[i]=g;save('goals')},old&&(()=>{S.goals=S.goals.filter(x=>x.id!==id);filter='all';save('goals')}))},
+ routine(id){editList('routine',id,'activity',[['title','Activity'],['day','Days','select',[['wk','Mon – Fri'],['we','Sat – Sun']]],['start','Start (international 24h time)','time'],['end','End (international 24h time)','time'],['note','Description','area']],{title:'',day:dayTab||todayKind(),start:'08:00',end:'09:00',note:''})},
+ phase(id){editList('study',id,'phase',[['name','Phase name'],['months','Months','number'],['from','From','date'],['to','To','date'],['when','Class days and time']],{name:'',months:1,from:isoToday(),to:isoToday(),when:'',done:false})},
+ done(id){const p=S.study.find(p=>p.id===id);p.done=!p.done;save('study')},
+ biz(id){editList('business',id,'business',[['name','Business name'],['status','Stage','select',['Idea','Planning','Running'].map(x=>[x,x])],['note','Notes / next step','area']],{name:'',status:'Idea',note:''})},
+ win(id){const old=S.wins.find(w=>w.id===id);
+  form(old?'Edit achievement':'New achievement',[['title','What did you achieve?'],['img','Photo','image'],['date','Date','date'],['goal','Goal area','select',S.goals.map(g=>[g.id,g.name])],['story','Story','area']],old||{id:uid(),title:'',img:'',date:isoToday(),goal:S.goals[0]?.id||'',story:''},
+   v=>saveWin({...v,title:v.title||'Achievement'}),old&&(()=>saveWin(old,true)))},
+ open(id){const w=S.wins.find(w=>w.id===id),g=S.goals.find(g=>g.id===w.goal),d=$('#dlg');
+  d.innerHTML=`${okImg(w.img)?`<img src="${esc(okImg(w.img))}" alt="">`:''}<h2>${esc(w.title)}</h2><div class="muted">${fmt(w.date)}${g?' · '+esc(g.name):''}</div><p style="white-space:pre-wrap">${esc(w.story)}</p><div class="row"><button class="main" id="x">Close</button><button id="e">Edit</button></div>`;
+  d.querySelector('#x').onclick=()=>d.close();d.querySelector('#e').onclick=()=>{d.close();A.win(id)};d.showModal()},
+ day(id){dayTab=id;render()},
+ clock(){S.settings.clock=S.settings.clock==='et'?'intl':'et';save('settings')},
+ filter(id){filter=id;render()}};
+function openSettings(){const d=$('#dlg');
+ d.innerHTML='<h2>Settings</h2><p class="muted">'+(hosted?'Saved to your private online copy.':'Saved only in this browser on this device. Back up often.')+'</p><div class="row"><button class="main" id="c">Name and logo</button><button id="b">Back up</button><button id="r">Restore</button><button id="x">Close</button></div>';
+ d.querySelector('#x').onclick=()=>d.close();
+ d.querySelector('#c').onclick=()=>{d.close();form('Name and logo',[['name','App name'],['logo','Your own logo (optional)','image'],['clock','Time style','select',[['et','Ethiopian time'],['intl','AM / PM']]]],S.settings,v=>{S.settings={...v,name:v.name||'Life Roadmap'};save('settings')})};
+ d.querySelector('#b').onclick=()=>{d.close();backup()};
+ d.querySelector('#r').onclick=()=>{d.close();$('#importFile').click()}}
+const toData=async u=>{if(!u||u.startsWith('data:'))return u;try{const b=await(await fetch(u)).blob();return await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)})}catch(e){return u}};
+async function backup(){const out=JSON.parse(JSON.stringify(S));out.settings.logo=await toData(out.settings.logo);for(const w of out.wins)w.img=await toData(w.img);
+ const data=JSON.stringify(out),filename='life-roadmap-backup.json';
+ try{if(hosted){if(!downloads)return toast('Backup is not available in this view.');await downloads.save({filename,data})}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=filename;a.click()}}catch(e){toast('Backup was not saved.')}}
+$('#importFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!canSave())return;
+ try{const d=JSON.parse(await f.text());if(!KEYS.every(k=>d[k])||!Array.isArray(d.wins))throw 0;
+  if(hosted){for(const x of [d.settings,...d.wins]){const k=x.img!==undefined?'img':'logo';if(x[k]?.startsWith('data:image/')){const [h,b]=x[k].split(',');x[k]=(await assets.upload(new Blob([Uint8Array.from(atob(b),c=>c.charCodeAt(0))],{type:'image/jpeg'}))).url}}}
+  for(const k of KEYS){S[k]=d[k];save(k)}for(const w of d.wins)saveWin(w);toast('Backup restored.')}catch(err){toast('That file could not be restored.')}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&ready)A[b.dataset.a](b.dataset.id,b)});
+$('#settings').onclick=()=>ready&&openSettings();
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+setInterval(()=>{if(ready&&!$('#dlg').open&&['home','day'].includes(tab()))render()},60000);
+load().catch(()=>{}).then(()=>{render();if(!ready)toast('Your saved data could not be loaded. Changes will not be saved.');
+ ready=ready||false;if(!ready){ready=true;db=null;idb=null}});
+</script>
+</body></html>
